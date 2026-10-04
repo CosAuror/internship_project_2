@@ -1,0 +1,245 @@
+/* ─────────────────────────────────────────────
+   App.css — стили для Retail CV UI
+   ─────────────────────────────────────────── */
+
+/* Переменные */
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --error: #ef4444;
+  --success: #22c55e;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Заголовок ──────────────────────────────── */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.header-inner { display: flex; align-items: center; gap: 12px; max-width: 1400px; margin: 0 auto; }
+.header-logo { font-size: 2rem; }
+.header-title { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); }
+.header-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-top: 1px; }
+
+/* ── Основной layout ─────────────────────────── */
+.app-main {
+  display: flex;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  align-items: flex-start;
+}
+.left-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.right-col { width: 380px; flex-shrink: 0; }
+
+/* ── Зона загрузки ──────────────────────────── */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--surface);
+  user-select: none;
+}
+.upload-zone:hover, .upload-zone.dragging {
+  border-color: var(--primary);
+  background: #f0f0ff;
+}
+.upload-zone.disabled { opacity: 0.6; cursor: not-allowed; }
+.upload-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.upload-text { color: var(--text); font-size: 1rem; line-height: 1.6; }
+.upload-subtext { color: var(--primary); font-weight: 600; }
+.upload-formats { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+.upload-error { color: var(--error); font-size: 0.85rem; margin-top: 8px; font-weight: 500; }
+
+/* ── Инфо о файле ───────────────────────────── */
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+}
+.file-icon { font-size: 1.4rem; }
+.file-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+.btn-ghost { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 0.8rem; color: var(--text-muted); }
+.btn-ghost:hover { border-color: var(--error); color: var(--error); }
+
+/* ── Слайдер ────────────────────────────────── */
+.conf-slider-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.conf-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.conf-label { font-size: 0.9rem; font-weight: 600; }
+.conf-value { font-size: 1.1rem; font-weight: 700; color: var(--primary); min-width: 42px; text-align: right; }
+.conf-input { width: 100%; accent-color: var(--primary); cursor: pointer; }
+.conf-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; margin-bottom: 12px; }
+
+.predict-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.predict-btn:hover:not(:disabled) { background: var(--primary-dark); }
+.predict-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Спиннер ────────────────────────────────── */
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Превью ─────────────────────────────────── */
+.preview-area { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.preview-img { width: 100%; height: auto; display: block; max-height: 60vh; object-fit: contain; background: #f1f5f9; }
+.canvas-wrapper { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; }
+.detection-canvas { max-width: 100%; height: auto; border-radius: 6px; cursor: crosshair; }
+
+/* ── Кнопки скачивания ──────────────────────── */
+.download-buttons { display: flex; gap: 10px; }
+.btn-secondary {
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ── Сообщения состояний ─────────────────────── */
+.status-msg {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loading-msg { background: #f0f0ff; color: var(--primary); }
+.error-msg { background: #fff5f5; color: var(--error); border: 1px solid #fecaca; }
+.empty-msg { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+/* ── Боковая панель ─────────────────────────── */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 70px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-value { font-size: 2.2rem; font-weight: 800; color: var(--primary-dark); line-height: 1; margin: 4px 0; }
+.stat-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+.panel-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+
+/* Сводка классов */
+.class-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.class-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.class-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.class-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.class-name { flex: 1; }
+.class-count { font-weight: 700; color: var(--text-muted); font-size: 0.82rem; }
+
+/* Таблица детекций */
+.detections-table-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.table-scroll { overflow-x: auto; overflow-y: auto; max-height: 340px; }
+.detections-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.detections-table th {
+  position: sticky; top: 0;
+  background: #f8fafc;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.detections-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; }
+.det-row { cursor: pointer; transition: background 0.15s; }
+.det-row:hover { background: #f8fafc; }
+.det-row.highlighted { background: #f0f0ff !important; }
+.conf-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+/* ── Адаптивность ────────────────────────────── */
+@media (max-width: 900px) {
+  .app-main { flex-direction: column; }
+  .right-col { width: 100%; }
+  .side-panel { position: static; }
+}
+@media (max-width: 480px) {
+  .app-header { padding: 10px 14px; }
+  .app-main { padding: 12px; gap: 12px; }
+}

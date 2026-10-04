@@ -1,0 +1,73 @@
+# ── Python ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+*.so
+.pytest_cache/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# ── ML ──────────────────────────────────────────
+# Датасеты (большие файлы)
+ml/datasets/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+
+# Веса моделей (скачиваются / обучаются автоматически)
+*.pt
+*.onnx
+*.engine
+*.weights
+!backend/models/.gitkeep
+
+# Результаты обучения и кэш
+ml/runs/
+runs/
+*.cache
+labels/*.cache
+
+# ── Окружение и секреты ──────────────────────────
+.env
+*.env
+!.env.example
+backend/.env
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ── Frontend ─────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# ── IDE & OS ─────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Логи и временные файлы ───────────────────────
+*.log
+.cache/
+tmp/
+scratch/

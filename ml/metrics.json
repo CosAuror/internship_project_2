@@ -1,0 +1,225 @@
+{
+  "split": "val",
+  "weights": "ml/runs/train/weights/best.pt",
+  "data_yaml": "ml/data.yaml",
+  "eval_time_sec": 21.28,
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "precision": 0.5385,
+  "recall": 0.6128,
+  "mAP50": 0.5774,
+  "mAP50_95": 0.4595,
+  "fitness": 0.4595,
+  "per_class": {
+    "person": {
+      "class_id": 0,
+      "ap50": 0.5095,
+      "ap50_95": 0.4166
+    },
+    "bicycle": {
+      "class_id": 1,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "motorcycle": {
+      "class_id": 3,
+      "ap50": 0.995,
+      "ap50_95": 0.6645
+    },
+    "bus": {
+      "class_id": 5,
+      "ap50": 0.995,
+      "ap50_95": 0.8955
+    },
+    "train": {
+      "class_id": 6,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "boat": {
+      "class_id": 8,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "stop sign": {
+      "class_id": 11,
+      "ap50": 0.995,
+      "ap50_95": 0.6965
+    },
+    "bench": {
+      "class_id": 13,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "bird": {
+      "class_id": 14,
+      "ap50": 0.625,
+      "ap50_95": 0.3527
+    },
+    "dog": {
+      "class_id": 16,
+      "ap50": 0.995,
+      "ap50_95": 0.2985
+    },
+    "elephant": {
+      "class_id": 20,
+      "ap50": 0.995,
+      "ap50_95": 0.7795
+    },
+    "zebra": {
+      "class_id": 22,
+      "ap50": 0.995,
+      "ap50_95": 0.995
+    },
+    "giraffe": {
+      "class_id": 23,
+      "ap50": 0.795,
+      "ap50_95": 0.575
+    },
+    "backpack": {
+      "class_id": 24,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "umbrella": {
+      "class_id": 25,
+      "ap50": 0.995,
+      "ap50_95": 0.995
+    },
+    "tie": {
+      "class_id": 27,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "skis": {
+      "class_id": 30,
+      "ap50": 0.995,
+      "ap50_95": 0.2985
+    },
+    "baseball bat": {
+      "class_id": 34,
+      "ap50": 0.995,
+      "ap50_95": 0.597
+    },
+    "skateboard": {
+      "class_id": 36,
+      "ap50": 0.335,
+      "ap50_95": 0.201
+    },
+    "bottle": {
+      "class_id": 39,
+      "ap50": 0.0817,
+      "ap50_95": 0.0735
+    },
+    "wine glass": {
+      "class_id": 40,
+      "ap50": 0.995,
+      "ap50_95": 0.7955
+    },
+    "cup": {
+      "class_id": 41,
+      "ap50": 0.995,
+      "ap50_95": 0.995
+    },
+    "knife": {
+      "class_id": 43,
+      "ap50": 0.575,
+      "ap50_95": 0.4235
+    },
+    "spoon": {
+      "class_id": 44,
+      "ap50": 0.995,
+      "ap50_95": 0.8955
+    },
+    "bowl": {
+      "class_id": 45,
+      "ap50": 0.995,
+      "ap50_95": 0.8207
+    },
+    "banana": {
+      "class_id": 46,
+      "ap50": 0.3317,
+      "ap50_95": 0.0663
+    },
+    "sandwich": {
+      "class_id": 48,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "broccoli": {
+      "class_id": 50,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "carrot": {
+      "class_id": 51,
+      "ap50": 0.27,
+      "ap50_95": 0.2208
+    },
+    "pizza": {
+      "class_id": 53,
+      "ap50": 0.995,
+      "ap50_95": 0.995
+    },
+    "donut": {
+      "class_id": 54,
+      "ap50": 0.995,
+      "ap50_95": 0.8955
+    },
+    "cake": {
+      "class_id": 55,
+      "ap50": 0.995,
+      "ap50_95": 0.995
+    },
+    "chair": {
+      "class_id": 56,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "dining table": {
+      "class_id": 60,
+      "ap50": 0.495,
+      "ap50_95": 0.495
+    },
+    "toilet": {
+      "class_id": 61,
+      "ap50": 0.995,
+      "ap50_95": 0.8955
+    },
+    "cell phone": {
+      "class_id": 67,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "microwave": {
+      "class_id": 68,
+      "ap50": 0.4975,
+      "ap50_95": 0.4477
+    },
+    "oven": {
+      "class_id": 69,
+      "ap50": 0.495,
+      "ap50_95": 0.495
+    },
+    "refrigerator": {
+      "class_id": 72,
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "book": {
+      "class_id": 73,
+      "ap50": 0.335,
+      "ap50_95": 0.134
+    },
+    "clock": {
+      "class_id": 74,
+      "ap50": 0.995,
+      "ap50_95": 0.8955
+    },
+    "teddy bear": {
+      "class_id": 77,
+      "ap50": 0.995,
+      "ap50_95": 0.995
+    }
+  }
+}

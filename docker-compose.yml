@@ -1,0 +1,46 @@
+# docker-compose.yml — запуск retail-cv одной командой `docker compose up`
+#
+# ВАЖНО: Этот файл написан корректно, но НЕ тестировался локально
+# (Docker Desktop не установлен). Для локальной разработки используйте:
+#   - Backend: uvicorn app.main:app --reload --port 8000
+#   - Frontend: npm run dev
+#
+# Для запуска через Docker:
+#   docker compose up --build
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: retail-cv-backend
+    container_name: retail-cv-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - MODEL_PATH=models/best.pt
+    volumes:
+      - ./backend/models:/app/models:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8000
+    image: retail-cv-frontend
+    container_name: retail-cv-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
